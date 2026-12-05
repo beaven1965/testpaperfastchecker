@@ -104,6 +104,9 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
 @media (max-width:420px){ .compare{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: no-preference){ .play{animation:pulse 2.4s ease-in-out infinite} }
 @keyframes pulse{50%{box-shadow:0 0 0 20px rgba(200,16,46,.12)}}
+a.tier.buy{text-decoration:none;color:inherit;border-width:2px;cursor:pointer}
+.go{font-style:normal;margin-top:8px;background:var(--red);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:18px;min-height:48px;display:grid;place-items:center}
+.go.navy{background:var(--navy);color:var(--on-navy)}
 </style>
 <style>
 .doc h2{margin-top:34px} .doc h3{margin-top:20px;font-size:20px} .doc p,.doc li{color:var(--ink)} .doc ul,.doc ol{padding-left:22px;display:flex;flex-direction:column;gap:6px}
@@ -116,26 +119,28 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
 <div class="in bar"><a class="logo" href="/"><i>✓</i>TestPaper FastChecker</a><a class="btn sm" href="/app/">Open the app</a></div>
 <section><div class="in stack doc">
   <p class="eyebrow">How to pay</p>
-  <h1>Load up in 3 steps</h1>
+  <h1>Buy papers in 3 steps</h1>
+  <p class="muted">This page is a guide. The app opens when you tap a Buy button below.</p>
   <div class="price">
     <div class="tiers">
-      <div class="tier" style="border-color:var(--red)"><small>🎉 Launch promo</small><strong>₱99</strong><span>until <b>November 30, 2026</b> or the first <b>100 teachers</b>, whichever comes first</span></div>
-      <div class="tier"><small>Regular price</small><strong>₱149</strong><span>from December 1, 2026</span></div>
+      <a class="tier buy" href="/app/?buy=load" style="border-color:var(--red)"><small>Load</small><strong>₱149</strong><span><b>300 papers</b></span><em class="go">Buy ₱149</em></a>
+      <a class="tier buy" href="/app/?buy=reload"><small>Reload (minimum)</small><strong>₱100</strong><span><b>150 papers</b></span><em class="go navy">Buy ₱100</em></a>
     </div>
-    <p>One load = <b>300 papers</b> at either price, used within <b>60 days</b>. Buy during the promo and you pay only ₱99. Your first <b>50 papers are free</b>, with all features.
-    <p class="muted">A load ends when the 300 papers are used or after 60 days, whichever comes first. No card, no auto-charge. Loads add up.</p>
+    <p>Each load ends when its papers are used or after <b>60 days</b>, whichever comes first. Your first <b>50 papers are free</b>, with all features.</p>
+    <p class="muted">Pay with GCash or Maya. No auto-charge. Loads add up.</p>
   </div>
-  <h2>Step 1. Send us your order</h2>
-  <ol>
-    <li>In the app, tap <b>"free papers left"</b> at the top right (or the <b>⚙ wheel</b>, then <b>My load</b>), then <b>Copy the order message</b>.</li>
-    <li>Tap this email and paste your message: <a href="mailto:testpaperfastchecker@gmail.com?subject=TestPaper%20FastChecker%20load%20order"><b>testpaperfastchecker@gmail.com</b></a></li>
-    <li>We reply with the details. No card needed, no auto-charge. Your load code arrives within the day after payment.</li>
-  </ol>
-  <h2>Step 2. Type your load code</h2>
-  <p>In the app, open <b>My load</b>, type your code (it starts with <b>SE-</b>) in the box and tap <b>Load</b>. Your papers and days left show on the meter right away.</p>
+  <h2>Step 1. Tap Buy</h2>
+  <p>Tap <b>Buy ₱149</b> or <b>Buy ₱100</b> above. The app opens.</p>
+  <h2>Step 2. Sign in (first time only)</h2>
+  <p>Tap <b>Continue with Google</b> (easiest), or type your email and a password. Tap the <b>eye</b> in the password box to check your spelling. Your account keeps your paid papers safe, and they also show on your laptop when you sign in there.</p>
+  <h2>Step 3. Pay with GCash or Maya</h2>
+  <p>The payment page opens by itself. Choose <b>GCash</b>, or choose <b>QR Ph</b> and scan the QR code with Maya or your bank app. Then you're taken back to the app, and your papers appear by themselves. <b>No code to type.</b> PayMongo also emails you a receipt.</p>
+  <p class="muted">Already using the app? Tap <b>"free papers left"</b> at the top of the app, then <b>Buy</b>.</p>
+  <h2>Can't pay online?</h2>
+  <p>In <b>My load</b>, tap <b>Copy the order message</b> and email it to <a href="mailto:testpaperfastchecker@gmail.com?subject=TestPaper%20FastChecker%20load%20order"><b>testpaperfastchecker@gmail.com</b></a>. We reply with an <b>SE-</b> code. Type it in <b>My load</b> and tap <b>Load</b>.</p>
   <h2>Invite a co-teacher</h2>
   <p>When <b>3 teachers</b> buy their first load with your invite code, you get <b>50 free papers</b> (one time). Your invite code and a ready message are in the app, under <b>My load</b>.</p>
-  <div class="note"><b>Something wrong?</b> Sent the wrong amount, or no code after a day? Email <b>testpaperfastchecker@gmail.com</b> with your payment reference number. We will fix it or refund you.</div>
+  <div class="note"><b>Something wrong?</b> Paid but no papers after an hour? Email <b>testpaperfastchecker@gmail.com</b> with your payment reference number. We will fix it or refund you.</div>
   <a class="btn block" href="/app/">Open the app</a>
 </div></section>
 <script>
