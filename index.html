@@ -107,6 +107,18 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
 }
 @media (max-width:420px){ .compare{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: no-preference){ .play{animation:pulse 2.4s ease-in-out infinite} }
+.gain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.gain li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;line-height:1.45}
+.gain li::before{content:"✓";color:#16A34A;font-weight:700;font-size:20px;line-height:1.3}
+a.tier.buy{text-decoration:none;color:inherit;border-width:2px;cursor:pointer}
+a.tier.buy:hover{box-shadow:0 6px 18px -8px rgba(20,30,60,.5)}
+.go{font-style:normal;margin-top:8px;background:var(--red);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:18px;min-height:48px;display:grid;place-items:center}
+.go.navy{background:var(--navy);color:var(--on-navy)}
+.live{position:relative;overflow:hidden;background:#0A1A3D;color:#fff}
+.live>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live>.in{position:relative}
+.live h2{color:#fff}
+.live .price{color:var(--ink)}
 @keyframes pulse{50%{box-shadow:0 0 0 20px rgba(200,16,46,.12)}}
 </style>
 </head>
@@ -120,7 +132,7 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
   <p class="lede">Take a photo of each answer sheet with your phone. TestPaper FastChecker gives the score right away, then the MPS, item analysis and least-mastered items for the whole class.</p>
   <div class="video" id="video">
     <video id="vsl" playsinline controls preload="none" hidden></video>
-    <button class="cover" id="cover" aria-label="Play the video"><canvas id="pile" aria-hidden="true"></canvas><span class="play"></span><span class="cap">▶ Watch: from a pile of papers to item analysis in 90 seconds</span></button>
+    <button class="cover" id="cover" aria-label="Play the video"><canvas id="pile" aria-hidden="true"></canvas><span class="play"></span><span class="cap">▶ Watch: TestPaper FastChecker in 2 minutes</span></button>
     <div class="soon" id="soon" hidden>The video is coming soon. Try the app now, it's free.</div>
   </div>
   <div class="under"><a class="btn block" href="/app/">Try it free: 50 papers, no payment</a><small>Works on any Android phone or iPhone. Nothing to install. No card needed.</small></div>
@@ -186,23 +198,35 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
   <p class="quote" style="font-size:21px">Made by a senior teacher who checked papers by hand for years, for teachers who are tired of doing the same.</p>
 </div></section>
 
-<section id="price"><div class="in stack">
-  <h2>Start free. Reload only when you need it.</h2>
+<section id="price" class="live"><canvas id="mesh" aria-hidden="true"></canvas><div class="in stack">
+  <p class="eyebrow" style="color:#93C5FD">Wala nang puyat sa pag-check</p>
+  <h2>Sa barya lang. Your weekend is worth more.</h2>
   <div class="price">
+    <h3>Every ₱149 load gives you:</h3>
+    <ul class="gain">
+      <li><span><b>300 papers checked for you.</b> That's about 8 quizzes for a class of 35, done before your coffee gets cold.</span></li>
+      <li><span><b>Scores, MPS and SD the moment you finish scanning.</b> No calculator, no Excel formulas, no counting tally marks.</span></li>
+      <li><span><b>Item analysis that tells you what to reteach.</b> See the least-mastered items and the wrong answer most learners picked, ready for tomorrow's lesson.</span></li>
+      <li><span><b>Quarterly grades transmuted for you,</b> ready to copy into your class record.</span></li>
+      <li><span><b>Excel files your principal can open right away.</b> Scores and item analysis, neat and complete.</span></li>
+      <li><span><b>Works with no signal.</b> Check papers in the faculty room, at home or on the jeep.</span></li>
+      <li><span><b>Your learners' data stays on your phone.</b> Names and scores are never uploaded.</span></li>
+      <li><span><b>No subscription, no auto-charge.</b> Reload from ₱100 only when you need it. Loads add up.</span></li>
+    </ul>
     <div class="tiers">
-      <div class="tier" style="border-color:var(--red)"><small>🎉 Launch promo</small><strong>₱99</strong><span>until <b>November 30, 2026</b> or the first <b>100 teachers</b>, whichever comes first</span></div>
-      <div class="tier"><small>Regular price</small><strong>₱149</strong><span>from December 1, 2026</span></div>
+      <a class="tier buy" href="/app/?buy=load" style="border-color:var(--red)"><small>Load</small><strong>₱149</strong><span><b>300 papers</b></span><em class="go">Buy ₱149</em></a>
+      <a class="tier buy" href="/app/?buy=reload"><small>Reload (minimum)</small><strong>₱100</strong><span><b>150 papers</b></span><em class="go navy">Buy ₱100</em></a>
     </div>
-    <p>One load = <b>300 papers</b> at either price, used within <b>60 days</b>. Buy during the promo and you pay only ₱99. Your first <b>50 papers are free</b>, with all features. No auto-charge.
-    <h3>How to order, when you're ready</h3>
+    <p class="muted" style="font-size:16px">Each load ends when its papers are used or after <b>60 days</b>, whichever comes first. Pay with <b>GCash or Maya</b>.</p>
+    <h3>Buying takes 3 steps</h3>
     <ol class="order">
-      <li><span><a href="/app/"><b>Open the app</b></a>. At the top right, tap the <b>"free papers left"</b> button (or the <b>⚙ wheel</b>, then <b>My load</b>).</span></li>
-      <li><span>Tap <b>Copy the order message</b> and send it to us. We reply with the details.</span></li>
-      <li><span>Type the code you receive. Your 300 papers are loaded right away, with a meter that shows papers and days left.</span></li>
+      <li><span>Tap <b>Buy ₱149</b> or <b>Buy ₱100</b> just above. This opens the app.</span></li>
+      <li><span><b>Sign in</b> with Google or your email. First time only.</span></li>
+      <li><span><b>Pay with GCash or Maya.</b> Your papers appear in the app by themselves. No code to type, no waiting for a reply.</span></li>
     </ol>
-    <p class="muted"><a href="/pay/">See the full payment guide</a></p>
-    <p><b>Invite a co-teacher:</b> when 3 teachers buy their first load with your invite code, you get 50 free papers (one time). Your invite code is in the app, under <b>My load</b>.</p>
-    <a class="btn block" href="/app/">Start with 50 free papers</a>
+    <p class="muted" style="font-size:16px">This page explains the app. The app itself opens when you tap a button. <a href="/pay/">Full payment guide</a></p>
+    <a class="btn block" href="/app/" style="background:var(--navy);color:var(--on-navy)">Not yet? Start with 50 free papers</a>
+    <p style="font-size:16px"><b>Know a teacher still checking by hand?</b> Send them your invite code from the app (under <b>My load</b>). When 3 teachers buy their first load, you get <b>50 free papers</b>.</p>
   </div>
 </div></section>
 
@@ -213,7 +237,9 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
   <details><summary>How many items can a test have?</summary><p>Up to 60 items, with choices A to D or A to E, on one sheet.</p></details>
   <details><summary>My printer is old. Will it still work?</summary><p>Yes. Any black-and-white printer works. Print at 100% size, not "fit to page".</p></details>
   <details><summary>Is my learners' information safe?</summary><p>Names and scores are kept only on your phone. They are not sent to any server.</p></details>
-  <details><summary>How does the load work?</summary><p>One load gives you 300 papers: ₱99 during the launch promo (until November 30, 2026 or the first 100 teachers, whichever comes first), ₱149 after. The load ends when the 300 papers are used or after 60 days, whichever comes first. Unused papers are forfeited after 60 days. Loads add up, and the app shows how many papers and days you have left.</p></details>
+  <details><summary>How does the load work?</summary><p>A load is ₱149 for 300 papers. The minimum reload is ₱100 for 150 papers. Each load ends when its papers are used or after 60 days, whichever comes first. Unused papers are forfeited after 60 days. Loads add up, and the app shows how many papers and days you have left.</p></details>
+  <details><summary>Do I get a load code after paying?</summary><p>No code needed when you pay online. Your papers appear in the app by themselves, and PayMongo emails you a receipt. Paid by email order instead? Then we send you an <b>SE-</b> code to type in <b>My load</b>.</p></details>
+  <details><summary>Is this page the app?</summary><p>This page explains the app. The app opens when you tap <b>Open the app</b>, <b>Try it free</b> or a <b>Buy</b> button.</p></details>
   <details><summary>Do I have to type my learners' names?</summary><p>No. Load the SF1 Excel file from your adviser and the app reads the LRN and names. You can also paste them from Excel.</p></details>
 </div></section>
 
@@ -259,6 +285,46 @@ footer{padding-block:36px 110px;text-align:center;color:var(--muted);font-size:1
 // keep an invite code (?ref=ABC123) on the way into the app
 (function(){ const r = new URLSearchParams(location.search).get('ref'); if(!r) return;
   document.querySelectorAll('a[href^="/app/"]').forEach(a => { a.href = '/app/?ref=' + encodeURIComponent(r); }); })();
+</script>
+<script>
+// Moving blue mesh + drifting white dots behind the price section. Starts by itself.
+(function(){
+  const cv = document.getElementById('mesh'); if(!cv) return;
+  const c = cv.getContext('2d'), box = cv.parentElement;
+  let W = 0, H = 0, dust = [], on = true, raf = 0;
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    const r = box.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+    dust = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, vx: .08 + Math.random() * .25, vy: -.05 - Math.random() * .25, p: Math.random() * 6.28 }));
+  }
+  function draw(t){
+    c.clearRect(0, 0, W, H);
+    const COLS = Math.max(24, Math.round(W / 34)), ROWS = 16, top = H * .45, deep = H * .62, pts = [];
+    for(let r = 0; r < ROWS; r++){ const z = r / (ROWS - 1), row = [];
+      for(let k = 0; k < COLS; k++){ const u = k / (COLS - 1) - .5;
+        row.push([W / 2 + u * (W * 1.1 + z * W * 1.3), top + Math.pow(z, 1.5) * deep + Math.sin(k * .32 + t * .9 + r * .45) * Math.cos(r * .28 - t * .5) * (8 + z * 30), z]); }
+      pts.push(row); }
+    c.lineWidth = 1;
+    for(let r = 0; r < ROWS; r++) for(let k = 0; k < COLS; k++){ const [x, y, z] = pts[r][k];
+      c.strokeStyle = 'rgba(59,130,246,' + (.06 + z * .22) + ')'; c.beginPath();
+      if(k < COLS - 1){ c.moveTo(x, y); c.lineTo(pts[r][k + 1][0], pts[r][k + 1][1]); }
+      if(r < ROWS - 1){ c.moveTo(x, y); c.lineTo(pts[r + 1][k][0], pts[r + 1][k][1]); }
+      c.stroke(); c.fillStyle = 'rgba(96,165,250,' + (.25 + z * .65) + ')';
+      c.beginPath(); c.arc(x, y, .8 + z * 2.4, 0, 6.283); c.fill(); }
+    for(const d of dust){
+      if(!still){ d.x += d.vx; d.y += d.vy; if(d.x > W + 5) d.x = -5; if(d.y < -5){ d.y = H + 5; d.x = Math.random() * W; } }
+      c.fillStyle = 'rgba(255,255,255,' + (.35 + .45 * Math.sin(t * 1.5 + d.p) ** 2) + ')';
+      c.beginPath(); c.arc(d.x, d.y, d.r, 0, 6.283); c.fill(); }
+  }
+  function loop(ms){ draw(ms / 1000); if(on && !still) raf = requestAnimationFrame(loop); }
+  function start(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  size(); start();
+  new ResizeObserver(() => { size(); if(still) draw(0); }).observe(box);
+  // rest the animation when the section is off screen or the tab is hidden (saves battery)
+  new IntersectionObserver(e => { on = e[0].isIntersecting && !document.hidden; if(on) start(); }).observe(box);
+  document.addEventListener('visibilitychange', () => { on = !document.hidden; if(on) start(); });
+})();
 </script>
 </body>
 </html>

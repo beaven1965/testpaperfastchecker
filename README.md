@@ -59,3 +59,22 @@ Open `sw.js` and change `tpfastchecker-v1` to `tpfastchecker-v2` (then v3, and s
 - Invite program: when 3 teachers buy a first load with an invite code, the inviter gets 50 free papers, one time (plan A). The order message the app copies includes "My invite code" and "Invited by", so you can track it on your Beavs Apps Desk and send the free code by hand.
 
 - Promo end: the app switches to ₱149 by itself after `promoUntil`. If 100 teachers buy sooner, end the promo by hand: set `promoUntil` in `app/index.html` to yesterday's date, update the dates on the pages, and bump the `sw.js` version.
+
+## December 2026 update: sign-in (Clerk) and online payment (PayMongo)
+
+- Teachers sign in (Google or email) before using the app online. Clerk's sign-in box has the eye button in the password field. With no internet the app still opens so checking works in class.
+- Prices: **₱149 = 300 papers**, **₱100 = 150 papers** (minimum reload). Each load ends after its papers or 60 days, whichever comes first. Change prices in `netlify/lib/common.js` (the real price) and `app/index.html` (the words shown).
+- Paying: My load → Buy → PayMongo page with GCash and QR Ph (Maya). After paying, papers load by themselves. Loads belong to the teacher's account and work on up to 2 devices.
+- Cards are off. When PayMongo approves cards, add the Netlify environment variable `PAYMONGO_CARD` = `on`.
+- SE- codes typed by hand still work (for orders by email).
+
+### Netlify environment variables (Site configuration → Environment variables)
+
+| Key | Value |
+|---|---|
+| `PAYMONGO_SECRET_KEY` | your PayMongo secret key (same one as Sermon Recorder) |
+| `CLERK_SECRET_KEY` | optional: Clerk secret key, so PayMongo receipts show the teacher's email |
+| `PAYMONGO_CARD` | optional: `on` when cards are approved |
+
+### When Clerk goes to Production
+Change the `pk_test_...` key to the `pk_live_...` key in **two** places: `app/index.html` (`clerkKey`) and `netlify/lib/common.js` (`CLERK_PUBLISHABLE_KEY`). Then bump the `sw.js` version.
